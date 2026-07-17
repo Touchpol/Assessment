@@ -17,4 +17,14 @@
 // Write in English or Thai. Do not skip this step.
 //
 // Your thinking:
-//
+//ใช้findที่roleเป็น(Cook) โดยระบุfilterเพื่อแสดงผลเฉพาะชื่อ-นามสกุล
+//-เอาชื่อ-นามสกุล(first_name และ last_name)ของทุกคนที่เป็นพนักงาน = staff
+//-พนักงานที่ต้องหาคือตำแหน่ง cook = role:cook
+//-first_name": 1, last_name: 1
+//-_id=0ใส่เพื่อให้คอมรู้ว่าไม่เอา id
+
+use("chrome-burger-db");
+db.staff.find(
+    {role: "Cook"},
+    {first_name: 1, last_name: 1, _id:0}
+)

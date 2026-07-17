@@ -17,4 +17,12 @@
 // Write in English or Thai. Do not skip this step.
 //
 // Your thinking:
-//
+//-ต้องการรายชื่อเมนูทั้งหมดที่อยู่ในหมวดเครื่องเคียง(Side Category)พร้อมระบุราคา=ใช้find()
+//-ต้องมีชื่อเมนูและราคาจาก menu_items
+//-ใส่id=0เพื่อไม่ให้แสดงไอดี
+
+use("chrome-burger-db");
+db.menu_items.find(
+    {category:"Side"},
+    {name:1, price:1, _id:0}
+);

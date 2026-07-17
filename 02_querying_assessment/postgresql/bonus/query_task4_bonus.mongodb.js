@@ -19,4 +19,26 @@
 // Write in English or Thai. Do not skip this step.
 //
 // Your thinking:
-//
+//-หาชื่อวัตถุดิบที่ซื้อมาจาก supplier ชื่อ Freshest Farm Produce ต้องใช้ ingredients
+//-เพื่อสรุปผลข้อมูลต้องใช้ db._____.aggregate([]) (อ้างอิงจากquery-cheat-sheet บรรทัก232-246)
+//-$lookup=ใช้เชื่อมข้อมูลระหว่าง ingredients และ suppliers
+//-$unwind=ใช้แปลงชุดข้อมูล(Array)ที่ได้จาก lookup เป็น object ปกติ
+//-$match=ใช้กรองหาเฉพาะตัวแปรที่กำหนด
+//-$project=ใช้แสดงผลเฉพาะชื่อวัตถุดิบที่ต้องการหา
+
+use("chrome-burger-db");
+db.ingredients.aggregate([
+    {$lookup: {
+        from: "suppliers",
+        localField: "supplier_id",
+        foreignField: "_id",
+        as: "supplier_details"
+    }},
+    {$unwind:
+        "$supplier_details"
+    },
+    {$match: {
+        "supplier_details.name":"Freshest Farm Produce"
+    }},
+    {$project:{_id:0, name:1}}
+]);

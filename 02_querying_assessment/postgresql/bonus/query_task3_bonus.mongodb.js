@@ -19,4 +19,16 @@
 // Write in English or Thai. Do not skip this step.
 //
 // Your thinking:
-//
+//-นับจำนวนออเด้อของพนักงานแต่ละคน = orders
+//-เอาชื่อ-นามสกุล(first_name และ last_name)ของทุกคนที่เป็นพนักงานแต่ให้แสดงเปน order ต้องใส่ orderCount
+//-เพื่อสรุปผลข้อมูลต้องใช้ db._____.aggregate([]) (อ้างอิงจากquery-cheat-sheet บรรทัก232-246)
+//-$group: ใช้เพื่อจัดกลุ่มและนับจำนวน ($sum: 1)
+//-$sort : ใช้เพื่อเรียงลำดับจำนวนจากมากไปน้อย (ordercount: -1)
+
+use("chrome-burger-db");
+db.orders.aggregate([
+    {$group: {_id:{first_name: "$first_name", last_name: "$last_name"},
+    orderCount:{$sum: 1}
+    }},
+{ $sort: {orderCount: -1}}
+])

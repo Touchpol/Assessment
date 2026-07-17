@@ -8,10 +8,7 @@
 
 // Bonus: The dataset is identical in the PostgreSQL database, meaning the same business insight can be retrieved.
 // Write the equivalent query for PostgreSQL. See query_task4_bonus.sql
-use("chrome-burger-db");
-db.orders.aggregate([
-    {$group:{_id:null, total_revenue: {$sum:"$total_price"}}},
-     {$project:{_id:0}}]);
+
 // ---------------------------------------------------------------
 // Your thinking process (required)
 // ---------------------------------------------------------------
@@ -26,3 +23,8 @@ db.orders.aggregate([
 //-โจทย์ให้หารายได้รวม (total revenue) ต้องใช้ $group เพื่อจัดกลุ่มข้อมูลไม่งั้นคอมจะไม่รู้ว่าจะให้เอาไปรวมไว้ตรงไหน
 //-การหาtotal revenueต้องหาผลลรวมโดยใช้0 total_price 
 //-ใส่$project เพื่อไม่ให้ดปรแกรมโชค่า id
+
+use("chrome-burger-db");
+db.orders.aggregate([
+    {$group:{_id:null, total_revenue: {$sum:"$total_price"}}},
+     {$project:{_id:0}}]);

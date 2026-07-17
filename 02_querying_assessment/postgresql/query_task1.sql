@@ -7,9 +7,6 @@
 
 -- Bonus: The dataset is identical in the MongoDB database, meaning the same business insight can be retrieved.
 -- Write the equivalent query for MongoDB. See query_task1_bonus.mongodb.ACCESS 
-select name, price 
-FROM MenuItems
-Where category = 'side';
 
 -- ---------------------------------------------------------------
 -- Your thinking process (required)
@@ -23,3 +20,7 @@ Where category = 'side';
 --select name, price = เลือกเฉพาะคอลัมname, price
 --From = ระบุตารางที่เก็บข้อมูล
 --ใส่whereเพื่อกรองข้อมูลให้แสดงแค่ค่าที่เรากำหนด
+
+select name, price 
+FROM MenuItems
+Where category = 'side';

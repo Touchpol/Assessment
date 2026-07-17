@@ -9,10 +9,7 @@
 
 -- Bonus: The dataset is identical in the MongoDB database, meaning the same business insight can be retrieved.
 -- Write the equivalent query for MongoDB. See query_task3_bonus.mongodb.js
-SELECT CONCAT(staff.first_name, ' ', staff.last_name) as Full_Name , count(orders.order_id) as total_order from staff
-FULL OUTER JOIN orders ON staff.staff_id = orders.staff_id
-GROUP BY staff.staff_id
-ORDER BY total_order DESC
+
 -- ---------------------------------------------------------------
 -- Your thinking process (required)
 -- ---------------------------------------------------------------
@@ -29,3 +26,8 @@ ORDER BY total_order DESC
 --ใช้ group by โดย staff_id เพื่อจัดกลุ่มพนักงานแต่ละคน
 --ใช้ order by ร่วมกับDESC เพื่อเรียงลำดับออเดอร์จากมากไปน้อย(เรียงจากออเด้อสูงสุด)
 --count in descending order = ต้องใช้ DESC
+
+SELECT CONCAT(staff.first_name, ' ', staff.last_name) as Full_Name , count(orders.order_id) as total_order from staff
+FULL OUTER JOIN orders ON staff.staff_id = orders.staff_id
+GROUP BY staff.staff_id
+ORDER BY total_order DESC

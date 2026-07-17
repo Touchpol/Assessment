@@ -17,4 +17,10 @@
 -- Write in English or Thai. Do not skip this step.
 --
 -- Your thinking:
---
+--ชื่อ+ราคาอาหารที่ต่ำกว่า10ดอล
+--ต้องใช่้ข้อมูล name และ price จากตาราง MenuItems
+--ใช้ select ต้องมี where (select from where)
+
+select name, price
+from MenuItems
+where price<10;

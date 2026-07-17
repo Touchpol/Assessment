@@ -17,4 +17,11 @@
 -- Write in English or Thai. Do not skip this step.
 --
 -- Your thinking:
---
+--ต้องการวัตถุดิบที่มี stock_level มากกว่าเท่ากับ 100
+--ต้องใช้ name จากตาราง Ingredients
+--ต้องใช้ select เพื่อเชื่อมข้อมูล และ where เพื่อกรองข้อมูล
+--ใส่มากกว่าเท่ากับ (>=) เพื่อกรอง stock_level
+
+Select name
+From Ingredients
+Where stock_level >= 100;

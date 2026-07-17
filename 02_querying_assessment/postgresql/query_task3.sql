@@ -20,14 +20,15 @@
 --
 -- Your thinking:
 --ต้องหาจำนวนออเดอร์รวมของพนักงานแต่ละคนโดยข้อมูลพนักงานอยู่ในตาราง staff และข้อมูลออเดอรือยู่ในตาราง order
---ใช้ concat เพื่อรวม first_name, last_name ให้เป็น full_name
+--ใช้ ||' '||เพื่อรวม first_name, last_name ให้เป็น full_name
 --ใช้ count เพื่อนับจำนวนทั้งหมดที่แต่ละคนจัดการ
 --ใช้JOINเพื่อเชื่อมสองข้อมูล (join___on___)
 --ใช้ group by โดย staff_id เพื่อจัดกลุ่มพนักงานแต่ละคน
 --ใช้ order by ร่วมกับDESC เพื่อเรียงลำดับออเดอร์จากมากไปน้อย(เรียงจากออเด้อสูงสุด)
 --count in descending order = ต้องใช้ DESC
 
-SELECT CONCAT(staff.first_name, ' ', staff.last_name) as Full_Name , count(orders.order_id) as total_order from staff
-FULL OUTER JOIN orders ON staff.staff_id = orders.staff_id
-GROUP BY staff.staff_id
-ORDER BY total_order DESC
+SELECT Staff.first_name ||' '|| Staff.last_name, COUNT(Orders.order_id) AS order_count
+From Staff 
+INNER JOIN Orders ON Staff.staff_id = Orders.staff_id
+GROUP BY Staff.staff_id
+ORDER BY order_count DESC;

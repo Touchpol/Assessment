@@ -18,4 +18,12 @@
 -- Write in English or Thai. Do not skip this step.
 --
 -- Your thinking:
---
+--ดึงประวัติวันที่ (order_date) และมูลค่ารวม (tota_price) ของ Jane Doe เป็นผู้ดูแล
+--ใช้ order_date และ total price จากตาราง Orders และ first_name กับ last_name จากตาราง Staff
+-- ใช้ join เชื่อมตาราง Orders และ Staff
+-- ใช้ where กรองข้อมูลให้เหลือแค่ของ Jane Doe
+
+select Orders.order_date, Orders.total_price
+from Orders
+Join Staff ON Orders.staff_id = Staff.staff_id
+where Staff.first_name = 'Jane' and Staff.last_name = 'Doe';

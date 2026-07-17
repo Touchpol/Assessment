@@ -7,7 +7,9 @@
 
 -- Bonus: The dataset is identical in the MongoDB database, meaning the same business insight can be retrieved.
 -- Write the equivalent query for MongoDB. See query_task2_bonus.mongodb.js
-
+select first_name, last_name
+From staff
+Where role = 'Cook';
 -- ---------------------------------------------------------------
 -- Your thinking process (required)
 -- ---------------------------------------------------------------
@@ -17,4 +19,6 @@
 -- Write in English or Thai. Do not skip this step.
 --
 -- Your thinking:
---
+--ดึงข้อมูลจากตารางstaff ต้องใช้ select first_name, last_name
+--ดึงตารางมาจากหมวดหมู่ staff = From staff
+--ใส่whereเพื่อกรองข้อมูลให้แสดงแค่ค่าที่เรากำหนด

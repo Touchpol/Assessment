@@ -8,7 +8,11 @@
 
 // Bonus: The dataset is identical in the PostgreSQL database, meaning the same business insight can be retrieved.
 // Write the equivalent query for PostgreSQL. See query_task2_bonus.sql
-
+use("chrome-burger-db");
+db.orders.find(
+    {"staff.first_name": "Jane", "staff.last_name":"Doe"},
+    {orders_date: 1, total_price: 1, _id: 0}
+);
 // ---------------------------------------------------------------
 // Your thinking process (required)
 // ---------------------------------------------------------------
@@ -18,4 +22,7 @@
 // Write in English or Thai. Do not skip this step.
 //
 // Your thinking:
-//
+//-โจทย์อยากได้ข้อมูลจากคอลเลคชั่น orders
+//-ดึงข้อมูลจาก2ส่วน 
+//1.สตาฟ ต้องใส่แยกชื่อกับนามสกุล (Staff.firstฯ, Staff.lastฯ)
+//2.โจทย์ต้องกาารข้อมูลเมนูแค่ ออเดอรืเดด และ โทเทลไพรซ์ จึงใส่ id=0ไม่ให้แสดงไอดีเพราะมองโกจะดึงไอดีมาให้เราแบบออโต้ถ้าไม่ใส่

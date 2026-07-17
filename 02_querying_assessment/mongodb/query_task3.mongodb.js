@@ -7,7 +7,8 @@
 
 // Bonus: The dataset is identical in the PostgreSQL database, meaning the same business insight can be retrieved.
 // Write the equivalent query for PostgreSQL. See query_task3_bonus.sql
-
+use("chrome-burger-db");
+db.ingredients.find({stock_level: {$gte:100}})
 // ---------------------------------------------------------------
 // Your thinking process (required)
 // ---------------------------------------------------------------
@@ -17,4 +18,6 @@
 // Write in English or Thai. Do not skip this step.
 //
 // Your thinking:
-//
+//-โจทย์อยากได้ข้อมูลจากคอลเลคชั่น ingredients 
+//-ต้องการระบุรายการที่มีของในสตอกตั้งแต่100ชิ้นขึ้นไป ใช้ $gte:
+

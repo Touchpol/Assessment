@@ -7,7 +7,10 @@
 
 -- Bonus: The dataset is identical in the MongoDB database, meaning the same business insight can be retrieved.
 -- Write the equivalent query for MongoDB. See query_task4_bonus.mongodb.js
-
+Select Ingredients.name
+From Ingredients
+Join Suppliers on Ingredients.supplier_id = Suppliers.supplier_id
+Where Suppliers.name='Freshest Farm Produce';
 -- ---------------------------------------------------------------
 -- Your thinking process (required)
 -- ---------------------------------------------------------------
@@ -17,4 +20,7 @@
 -- Write in English or Thai. Do not skip this step.
 --
 -- Your thinking:
---
+--ดึงข้อมูลจากตาราง Ingredients
+--เชื่อมข้อมูล Ingredients กับ Suppliers ด้วย supplier_id
+--ใช้JOINเพื่อเชื่อมสองข้อมูล (join___on___)
+--ใช้ where เพื่อกรองข้อมูล 

@@ -7,7 +7,8 @@
 
 // Bonus: The dataset is identical in the PostgreSQL database, meaning the same business insight can be retrieved.
 // Write the equivalent query for PostgreSQL. See query_task1_bonus.sql
-
+use("chrome-burger-db");
+db.menu_items.find({price: { $lt: 10}});
 // ---------------------------------------------------------------
 // Your thinking process (required)
 // ---------------------------------------------------------------
@@ -17,4 +18,5 @@
 // Write in English or Thai. Do not skip this step.
 //
 // Your thinking:
-//
+//-Budget Meal Deal under $10 = เจาะจงราคาว่าต่ำกว่า10ดอล = price + $lt(Less Than)10
+//-find menu items = find()

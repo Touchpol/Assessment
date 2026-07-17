@@ -6,7 +6,10 @@
 -- Hint: Write a query to find the name and price of all menu items that are in the 'Side' category.
 
 -- Bonus: The dataset is identical in the MongoDB database, meaning the same business insight can be retrieved.
--- Write the equivalent query for MongoDB. See query_task1_bonus.mongodb.js
+-- Write the equivalent query for MongoDB. See query_task1_bonus.mongodb.ACCESS 
+select name, price 
+FROM MenuItems
+Where category = 'side';
 
 -- ---------------------------------------------------------------
 -- Your thinking process (required)
@@ -17,4 +20,6 @@
 -- Write in English or Thai. Do not skip this step.
 --
 -- Your thinking:
---
+--select name, price = เลือกเฉพาะคอลัมname, price
+--From = ระบุตารางที่เก็บข้อมูล
+--ใส่whereเพื่อกรองข้อมูลให้แสดงแค่ค่าที่เรากำหนด
